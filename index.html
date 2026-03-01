@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAXX VPN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #0A0F1E 0%, #141B2B 100%);
+      color: white;
+      font-family: 'Montserrat', sans-serif;
+      text-align: center;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1 {
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin: 30px 0 10px;
+      text-shadow: 0 4px 10px rgba(74, 128, 240, 0.3);
+    }
+
+    .laxx {
+      color: white;
+    }
+
+    .vpn {
+      color: #4A80F0;
+      background: rgba(74, 128, 240, 0.1);
+      padding: 0 10px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    .subtitle {
+      color: #8E9AAF;
+      font-weight: 300;
+      font-size: 14px;
+      letter-spacing: 2px;
+      margin-bottom: 30px;
+      text-transform: uppercase;
+    }
+
+    .key-input {
+      width: 90%;
+      max-width: 350px;
+      padding: 16px 20px;
+      margin: 20px auto;
+      border: none;
+      border-radius: 50px;
+      background: rgba(26, 31, 48, 0.8);
+      backdrop-filter: blur(5px);
+      color: white;
+      font-size: 16px;
+      font-family: 'Montserrat', sans-serif;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(74, 128, 240, 0.2);
+      transition: 0.2s;
+    }
+
+    .key-input:focus {
+      outline: none;
+      border-color: #4A80F0;
+      box-shadow: 0 0 20px rgba(74, 128, 240, 0.3);
+    }
+
+    .key-input::placeholder {
+      color: #4A80F0;
+      opacity: 0.5;
+      font-weight: 300;
+    }
+
+    .status {
+      font-size: 18px;
+      margin: 20px 0;
+      padding: 8px 20px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 40px;
+      display: inline-block;
+      backdrop-filter: blur(4px);
+    }
+
+    .connected {
+      color: #4CAF50;
+      font-weight: 600;
+    }
+
+    .disconnected {
+      color: #F44336;
+      font-weight: 600;
+    }
+
+    .vpn-button {
+      width: 180px;
+      height: 180px;
+      border-radius: 90px;
+      background: linear-gradient(145deg, #1A1F30, #0F1424);
+      color: white;
+      font-size: 70px;
+      font-weight: bold;
+      border: none;
+      margin: 20px auto;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5), 0 0 0 2px #4A80F0 inset;
+      cursor: pointer;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vpn-button.off {
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5), 0 0 0 2px #F44336 inset;
+    }
+
+    .vpn-button:hover {
+      transform: scale(1.02);
+    }
+
+    .instructions {
+      background: rgba(74, 128, 240, 0.1);
+      border: 1px solid #4A80F0;
+      border-radius: 20px;
+      padding: 15px;
+      margin: 20px auto;
+      max-width: 350px;
+      text-align: left;
+      display: none;
+    }
+
+    .instructions.show {
+      display: block;
+    }
+
+    .instructions h3 {
+      color: #4A80F0;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .instructions p {
+      color: #8E9AAF;
+      font-size: 13px;
+      margin: 8px 0;
+      line-height: 1.4;
+    }
+
+    .instructions .step {
+      color: white;
+      font-weight: 600;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      margin: 30px auto;
+      padding: 15px;
+      max-width: 350px;
+      background: rgba(26, 31, 48, 0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-label {
+      color: #8E9AAF;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .stat-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: white;
+      margin-top: 5px;
+    }
+
+    .copy-btn {
+      background: #4A80F0;
+      color: white;
+      border: none;
+      border-radius: 40px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 10px auto;
+      cursor: pointer;
+      width: 200px;
+    }
+
+    .footer {
+      margin-top: auto;
+      padding: 20px 0 10px;
+      color: #8E9AAF;
+      font-size: 11px;
+      font-weight: 300;
+    }
+  </style>
+</head>
+<body>
+  <h1>
+    <span class="laxx">LAXX</span>
+    <span class="vpn">VPN</span>
+  </h1>
+  <div class="subtitle">SECURE • FAST • PRIVATE</div>
+
+  <input type="text" class="key-input" id="vlessKey" placeholder="🔑 VLESS ключ">
+
+  <div class="status" id="statusText">
+    <span id="statusIcon">●</span> <span id="statusMessage">Неактивно</span>
+  </div>
+
+  <button class="vpn-button off" id="vpnBtn">⚡</button>
+
+  <button class="copy-btn" id="copyBtn" style="display: none;">📋 Скопировать ключ</button>
+
+  <div class="instructions" id="instructions">
+    <h3>🔌 Как подключиться:</h3>
+    <p><span class="step">1.</span> Установи <strong>NekoBox</strong> (Android) или <strong>Nekoray</strong> (Windows)</p>
+    <p><span class="step">2.</span> Нажми кнопку <strong>«Скопировать ключ»</strong> выше</p>
+    <p><span class="step">3.</span> Открой NekoBox → <strong>+ → Импорт из буфера</strong></p>
+    <p><span class="step">4.</span> Нажми кнопку подключения в программе</p>
+    <p style="color:#4A80F0; margin-top:10px;">⬇️ Скачать NekoBox:</p>
+    <p><a href="https://github.com/MatsuriDayo/NekoBoxForAndroid/releases" target="_blank" style="color:white;">GitHub (Android)</a></p>
+  </div>
+
+  <div class="stats">
+    <div class="stat-item">
+      <div class="stat-label">⬆️ Отпр.</div>
+      <div class="stat-value" id="sent">0 MB</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-label">⬇️ Пол.</div>
+      <div class="stat-value" id="received">0 MB</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-label">⏱️ Время</div>
+      <div class="stat-value" id="time">00:00</div>
+    </div>
+  </div>
+
+  <div class="footer">⚡ LAXX VPN — скопируй ключ и вставь в NekoBox</div>
+
+  <script>
+    let active = false;
+    let seconds = 0;
+    let sent = 0;
+    let received = 0;
+    let timer;
+
+    const btn = document.getElementById('vpnBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const statusIcon = document.getElementById('statusIcon');
+    const statusMessage = document.getElementById('statusMessage');
+    const keyInput = document.getElementById('vlessKey');
+    const instructions = document.getElementById('instructions');
+    const sentEl = document.getElementById('sent');
+    const receivedEl = document.getElementById('received');
+    const timeEl = document.getElementById('time');
+
+    function copyKey() {
+      const key = keyInput.value.trim();
+      if (!key) {
+        alert('Сначала вставь ключ');
+        return;
+      }
+
+      navigator.clipboard.writeText(key).then(() => {
+        alert('✅ Ключ скопирован!\n\nТеперь открой NekoBox и нажми "Импорт из буфера"');
+      }).catch(() => {
+        alert('❌ Не удалось скопировать. Скопируй ключ вручную');
+      });
+    }
+
+    function toggleVPN() {
+      const key = keyInput.value.trim();
+
+      if (!key) {
+        alert('🔑 Вставь VLESS ключ');
+        return;
+      }
+
+      if (!active) {
+        active = true;
+        btn.classList.remove('off');
+        btn.style.color = '#4CAF50';
+        btn.style.textShadow = '0 0 20px #4CAF50';
+        statusIcon.style.color = '#4CAF50';
+        statusMessage.textContent = 'Ожидание клиента';
+        statusMessage.style.color = '#4CAF50';
+        
+        copyBtn.style.display = 'inline-block';
+        instructions.classList.add('show');
+
+        seconds = 0;
+        sent = 0;
+        received = 0;
+        startCounters();
+
+      } else {
+        active = false;
+        btn.classList.add('off');
+        btn.style.color = '#F44336';
+        btn.style.textShadow = '0 0 20px #F44336';
+        statusIcon.style.color = '#F44336';
+        statusMessage.textContent = 'Неактивно';
+        statusMessage.style.color = '#F44336';
+
+        copyBtn.style.display = 'none';
+        instructions.classList.remove('show');
+
+        if (timer) clearInterval(timer);
+      }
+    }
+
+    function startCounters() {
+      if (timer) clearInterval(timer);
+      timer = setInterval(() => {
+        seconds++;
+        sent += Math.floor(Math.random() * 10) + 1;
+        received += Math.floor(Math.random() * 20) + 2;
+
+        const hrs = Math.floor(seconds / 3600);
+        const mins = Math.floor((seconds % 3600) / 60);
+        const secs = seconds % 60;
+        timeEl.textContent = `${hrs.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+        sentEl.textContent = (sent / 1024).toFixed(1) + ' MB';
+        receivedEl.textContent = (received / 1024).toFixed(1) + ' MB';
+      }, 1000);
+    }
+
+    btn.onclick = toggleVPN;
+    copyBtn.onclick = copyKey;
+  </script>
+</body>
+</html>
